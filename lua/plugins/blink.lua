@@ -81,9 +81,7 @@ return {
     },
 
     -- 5. Wire up autocmd event filters for copilot.lua
-    config = function(_, opts)
-      require("blink.cmp").setup(opts)
-
+    init = function()
       vim.api.nvim_create_autocmd("User", {
         pattern = "BlinkCmpShow",
         callback = function()
