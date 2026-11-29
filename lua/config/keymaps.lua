@@ -60,3 +60,37 @@ vim.keymap.set("n", "<LocalLeader>ct", function()
     { focus = true, submit = true }
   )
 end, { desc = "Send terminal output to CLI agent" })
+
+-- keymaps to copy current file path or selected line path for AI Agents: Claude Code, Pi
+-- Format: `@relative/path` (normal) or `@relative/path#L10-20` (visual), relative to the project root
+local function agent_path(range)
+  local file = vim.api.nvim_buf_get_name(0)
+  if file == "" then
+    vim.notify("Buffer has no file path", vim.log.levels.WARN)
+    return
+  end
+  local root = LazyVim.root.git()
+  local rel = vim.fs.relpath and vim.fs.relpath(root, file) or nil
+  rel = rel or vim.fn.fnamemodify(file, ":.")
+  local ref = "@" .. rel
+  if range then
+    local s, e = range[1], range[2]
+    if s > e then
+      s, e = e, s
+    end
+    ref = ref .. (s == e and ("#L" .. s) or ("#L" .. s .. "-" .. e))
+  end
+  vim.fn.setreg("+", ref)
+  vim.fn.setreg('"', ref)
+  vim.notify("Copied " .. ref)
+end
+
+vim.keymap.set("n", "<leader>yp", function()
+  agent_path()
+end, { desc = "Copy @file path for AI agent" })
+
+vim.keymap.set("x", "<leader>yp", function()
+  local s, e = vim.fn.line("v"), vim.fn.line(".")
+  vim.api.nvim_feedkeys(vim.keycode("<Esc>"), "nx", false)
+  agent_path({ s, e })
+end, { desc = "Copy @file#Lstart-end for AI agent" })
