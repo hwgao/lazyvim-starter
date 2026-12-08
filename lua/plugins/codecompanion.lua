@@ -32,21 +32,21 @@ return {
   },
   opts = {
     interactions = {
-      -- interactions = {
-      --   chat = {
-      --     adapter = "openai",
-      --   },
-      --   inline = {
-      --     adapter = "openai",
-      --   },
-      -- },
+      interactions = {
+        chat = {
+          adapter = "claude_code",
+        },
+        inline = {
+          adapter = "claude_code",
+        },
+      },
       cli = {
-        agent = "codex",
+        agent = "claude",
         agents = {
-          codex = {
-            cmd = "codex",
+          claude = {
+            cmd = "claude",
             args = {},
-            description = "Codex CLI",
+            description = "Claude Code",
             provider = "terminal",
           },
         },

@@ -53,6 +53,11 @@ vim.keymap.set("v", "<LocalLeader>ce", function()
   return require("codecompanion").cli("Can you explain this code?", { focus = true, submit = true })
 end, { desc = "Explain the selected code" })
 
+-- [C]odeCompanion [I]mplement
+vim.keymap.set("v", "<LocalLeader>ci", function()
+  return require("codecompanion").cli("Implement this", { focus = true, submit = true })
+end, { desc = "Implement the comment" })
+
 -- [C]odeCompanion [T]erminal
 vim.keymap.set("n", "<LocalLeader>ct", function()
   return require("codecompanion").cli(

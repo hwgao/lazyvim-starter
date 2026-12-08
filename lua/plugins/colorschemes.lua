@@ -3,7 +3,7 @@
 
 return {
   -- add gruvbox colorscheme
-  { 
+  {
     "ellisonleao/gruvbox.nvim",
     config = function()
       require("gruvbox").setup({
@@ -33,16 +33,16 @@ return {
   {
     "LazyVim/LazyVim",
     opts = {
-      colorscheme = "catppuccin",
-       -- colorscheme = "gruvbox",
-       -- colorscheme = "solarized-osaka",
-       -- colorscheme = "tokyonight",
-       -- colorscheme = "onedark",
-       -- colorscheme = "nord",
-       -- colorscheme = "dracula",
-       -- colorscheme = "everforest",
-       -- colorscheme = "material",
-       -- colorscheme = "nightfox",
+      -- colorscheme = "catppuccin",
+      colorscheme = "gruvbox",
+      -- colorscheme = "solarized-osaka",
+      -- colorscheme = "tokyonight",
+      -- colorscheme = "onedark",
+      -- colorscheme = "nord",
+      -- colorscheme = "dracula",
+      -- colorscheme = "everforest",
+      -- colorscheme = "material",
+      -- colorscheme = "nightfox",
     },
   },
 }
