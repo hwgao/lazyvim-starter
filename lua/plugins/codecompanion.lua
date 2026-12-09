@@ -4,27 +4,26 @@ return {
   lazy = false,
   keys = {
     {
-      "<leader>C",
+      "<leader>a",
       function()
         print("AI command executed")
       end,
-      desc = "CodeCompanion",
+      desc = "AI",
       mode = { "n", "v" },
     },
-    { "<leader>A", "<cmd>CodeCompanionCLI<cr>", desc = "Open CLI interaction", mode = { "n", "v" } },
-    { "<leader>Ci", "<cmd>CodeCompanion<cr>", desc = "CodeCompanion Inline", mode = { "n", "v" } },
-    { "<leader>Cc", "<cmd>CodeCompanionChat<cr>", desc = "CodeCompanion Chat", mode = { "n", "v" } },
-    { "<leader>Cl", "<cmd>CodeCompanionCLI<cr>", desc = "Open CLI interaction", mode = { "n", "v" } },
-    { "<leader>Ca", "<cmd>CodeCompanionActions<cr>", desc = "CodeCompanion Actions", mode = { "n", "v" } },
+    { "<leader>ai", "<cmd>CodeCompanion<cr>", desc = "CodeCompanion Inline", mode = { "n", "v" } },
+    { "<leader>ac", "<cmd>CodeCompanionChat<cr>", desc = "CodeCompanion Chat", mode = { "n", "v" } },
+    { "<leader>al", "<cmd>CodeCompanionCLI<cr>", desc = "Open CLI interaction", mode = { "n", "v" } },
+    { "<leader>aa", "<cmd>CodeCompanionActions<cr>", desc = "CodeCompanion Actions", mode = { "n", "v" } },
     {
-      "<leader>Ce",
+      "<leader>ce",
       "<cmd>CodeCompanion #{selection} /explain<cr>",
       desc = "Explain the selected code",
       mode = { "v" },
     },
-    { "<leader>Cf", "<cmd>CodeCompanion #{buffer} /fix<cr>", desc = "Fix the selected code", mode = { "v" } },
+    { "<leader>af", "<cmd>CodeCompanion #{buffer} /fix<cr>", desc = "Fix the selected code", mode = { "v" } },
     {
-      "<leader>Cp",
+      "<leader>cp",
       "<cmd>CodeCompanion #{diagnostics} /lsp<cr>",
       desc = "Explain the LSP diagnostics",
       mode = { "v" },
