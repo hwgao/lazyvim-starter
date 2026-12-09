@@ -32,23 +32,21 @@ return {
   },
   opts = {
     interactions = {
-      interactions = {
-        chat = {
-          adapter = "claude_code",
-        },
-        inline = {
-          adapter = "claude_code",
-        },
+      chat = {
+        adapter = "claude_code",
       },
-      cli = {
-        agent = "claude",
-        agents = {
-          claude = {
-            cmd = "claude",
-            args = {},
-            description = "Claude Code",
-            provider = "terminal",
-          },
+      inline = {
+        adapter = "claude_code",
+      },
+    },
+    cli = {
+      agent = "claude",
+      agents = {
+        claude = {
+          cmd = "claude",
+          args = {},
+          description = "Claude Code",
+          provider = "terminal",
         },
       },
     },
